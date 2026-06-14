@@ -1,0 +1,253 @@
+/* ============================================================================
+ * RECIPE LIBRARY
+ * ----------------------------------------------------------------------------
+ * HOW TO EDIT:
+ *   - Each recipe lists `ingredients` as { id, qty } where `id` matches a key in
+ *     ingredients.js and `qty` is in that ingredient's base unit (ml / g / count).
+ *   - `yieldPints` = finished, packed pints the BASE recipe makes at 20% overrun
+ *     (the reference). The app rescales this if you change the overrun %.
+ *   - Add a new recipe by copying a block and giving it a unique `id`.
+ *
+ * Edit here by hand, OR in the app (gear icon → Manage recipes) and click
+ * "Export recipes.js" to download an updated copy to commit back to the repo.
+ *
+ * These 10 are internet-sourced starter recipes (standard custard / Philadelphia
+ * bases). Swap in your wife's real recipes when ready — just keep the structure.
+ * ========================================================================== */
+
+window.RECIPES = [
+  {
+    id: "vanilla",
+    name: "Vanilla Bean",
+    emoji: "🍦",
+    yieldPints: 2,
+    blurb: "Classic egg-custard base, vanilla-forward. The workhorse flavor.",
+    theme: { primary: "#C9A227", accent: "#8C6D1F", bg1: "#FBF6E9", bg2: "#F1E4C3", text: "#4A3C18" },
+    ingredients: [
+      { id: "heavy_cream", qty: 480 },
+      { id: "whole_milk", qty: 240 },
+      { id: "granulated_sugar", qty: 150 },
+      { id: "egg_yolk", qty: 5 },
+      { id: "salt", qty: 1 },
+      { id: "vanilla_extract", qty: 15 },
+    ],
+    steps: [
+      "Warm cream, milk, and half the sugar until steaming.",
+      "Whisk yolks with remaining sugar and salt; temper in the hot dairy.",
+      "Cook to 170°F (custard coats a spoon), strain, stir in vanilla.",
+      "Chill overnight, then churn and pack into pints.",
+    ],
+  },
+  {
+    id: "chocolate",
+    name: "Dark Chocolate",
+    emoji: "🍫",
+    yieldPints: 2,
+    blurb: "Double-hit of cocoa plus melted chips for deep, fudgy chocolate.",
+    theme: { primary: "#6B4226", accent: "#4E2E1A", bg1: "#EFE2D8", bg2: "#D8BCA6", text: "#3A2417" },
+    ingredients: [
+      { id: "heavy_cream", qty: 480 },
+      { id: "whole_milk", qty: 240 },
+      { id: "granulated_sugar", qty: 165 },
+      { id: "egg_yolk", qty: 4 },
+      { id: "cocoa_powder", qty: 40 },
+      { id: "choc_chips", qty: 85 },
+      { id: "salt", qty: 1 },
+      { id: "vanilla_extract", qty: 5 },
+    ],
+    steps: [
+      "Whisk cocoa into the milk and cream; warm until steaming.",
+      "Off heat, melt in the chocolate chips until smooth.",
+      "Temper yolks (beaten with sugar + salt) into the hot mixture; cook to 170°F.",
+      "Strain, stir in vanilla, chill overnight, churn, and pack.",
+    ],
+  },
+  {
+    id: "cookie_dough",
+    name: "Chocolate Chip Cookie Dough",
+    emoji: "🍪",
+    yieldPints: 2.5,
+    blurb: "Vanilla base loaded with eggless, heat-treated cookie dough chunks.",
+    theme: { primary: "#B07D3F", accent: "#6E4B22", bg1: "#F7EFE0", bg2: "#E9D2A9", text: "#4A3318" },
+    ingredients: [
+      { id: "heavy_cream", qty: 480 },
+      { id: "whole_milk", qty: 240 },
+      { id: "granulated_sugar", qty: 130 },
+      { id: "brown_sugar", qty: 85 },
+      { id: "egg_yolk", qty: 4 },
+      { id: "flour", qty: 60 },
+      { id: "butter", qty: 55 },
+      { id: "choc_chips", qty: 85 },
+      { id: "salt", qty: 2 },
+      { id: "vanilla_extract", qty: 13 },
+    ],
+    steps: [
+      "Make a vanilla custard base from cream, milk, sugars, yolks, salt; chill.",
+      "Heat-treat the flour (bake 5 min at 350°F) for safety.",
+      "Beat butter with the brown sugar, treated flour, a splash of vanilla; fold in chips. Chill and crumble into pieces.",
+      "Churn the base, then fold in dough pieces and pack.",
+    ],
+  },
+  {
+    id: "strawberry",
+    name: "Strawberry",
+    emoji: "🍓",
+    yieldPints: 2.5,
+    blurb: "No-cook Philadelphia base with macerated strawberry purée swirled through.",
+    theme: { primary: "#E63950", accent: "#B3243A", bg1: "#FFE9ED", bg2: "#FFC2CE", text: "#6E1422" },
+    ingredients: [
+      { id: "heavy_cream", qty: 420 },
+      { id: "whole_milk", qty: 180 },
+      { id: "granulated_sugar", qty: 150 },
+      { id: "strawberries", qty: 300 },
+      { id: "salt", qty: 1 },
+      { id: "vanilla_extract", qty: 5 },
+    ],
+    steps: [
+      "Thaw and macerate strawberries with a few spoons of the sugar; mash to a chunky purée.",
+      "Whisk remaining sugar, salt, milk, cream, and vanilla until sugar dissolves.",
+      "Stir in the strawberry purée; chill 4 hours.",
+      "Churn and pack.",
+    ],
+  },
+  {
+    id: "butter_pecan",
+    name: "Butter Pecan",
+    emoji: "🌰",
+    yieldPints: 2.5,
+    blurb: "Brown-butter custard with toasted, buttery, lightly salted pecans.",
+    theme: { primary: "#A9742E", accent: "#7A4E2D", bg1: "#F6ECDA", bg2: "#E2C79A", text: "#4A3318" },
+    ingredients: [
+      { id: "heavy_cream", qty: 480 },
+      { id: "whole_milk", qty: 240 },
+      { id: "brown_sugar", qty: 150 },
+      { id: "egg_yolk", qty: 5 },
+      { id: "butter", qty: 45 },
+      { id: "pecans", qty: 115 },
+      { id: "salt", qty: 3 },
+      { id: "vanilla_extract", qty: 5 },
+    ],
+    steps: [
+      "Toast pecans in the butter with a pinch of salt until fragrant; reserve.",
+      "Warm cream, milk, and brown sugar; temper into beaten yolks and cook to 170°F.",
+      "Strain, stir in vanilla and the buttery pecan oil; chill overnight.",
+      "Churn, fold in pecans, and pack.",
+    ],
+  },
+  {
+    id: "mint_choc_chip",
+    name: "Mint Chocolate Chip",
+    emoji: "🌿",
+    yieldPints: 2.5,
+    blurb: "Cool peppermint custard flecked with fine chocolate chips.",
+    theme: { primary: "#2E9E6B", accent: "#1E6B49", bg1: "#E7F7EF", bg2: "#B8E8CF", text: "#14402C" },
+    ingredients: [
+      { id: "heavy_cream", qty: 480 },
+      { id: "whole_milk", qty: 240 },
+      { id: "granulated_sugar", qty: 150 },
+      { id: "egg_yolk", qty: 4 },
+      { id: "peppermint_extract", qty: 4 },
+      { id: "green_food_coloring", qty: 2 },
+      { id: "choc_chips", qty: 115 },
+      { id: "salt", qty: 1 },
+    ],
+    steps: [
+      "Make a custard base from cream, milk, sugar, yolks, salt; cook to 170°F and strain.",
+      "Stir in peppermint extract and a few drops of coloring; chill overnight.",
+      "Churn the base. Melt the chips and drizzle in during the last minute so they shatter into flecks.",
+      "Pack into pints.",
+    ],
+  },
+  {
+    id: "cookies_cream",
+    name: "Cookies & Cream",
+    emoji: "🥛",
+    yieldPints: 2.5,
+    blurb: "Lightly sweet vanilla base packed with crushed chocolate sandwich cookies.",
+    theme: { primary: "#4A4A4A", accent: "#222222", bg1: "#F0F0F2", bg2: "#CFCFD6", text: "#2A2A2A" },
+    ingredients: [
+      { id: "heavy_cream", qty: 480 },
+      { id: "whole_milk", qty: 300 },
+      { id: "granulated_sugar", qty: 150 },
+      { id: "egg_yolk", qty: 3 },
+      { id: "oreos", qty: 150 },
+      { id: "salt", qty: 1 },
+      { id: "vanilla_extract", qty: 10 },
+    ],
+    steps: [
+      "Make a vanilla custard base; cook to 170°F, strain, and chill overnight.",
+      "Roughly crush the cookies (leave some big shards).",
+      "Churn the base, then fold in the crushed cookies.",
+      "Pack into pints, layering extra cookie pieces.",
+    ],
+  },
+  {
+    id: "salted_caramel",
+    name: "Salted Caramel",
+    emoji: "🍯",
+    yieldPints: 2,
+    blurb: "Deep dry-caramel custard finished with flaky salt for sweet-salty balance.",
+    theme: { primary: "#C77F2E", accent: "#8F551B", bg1: "#FBEEDC", bg2: "#EAC998", text: "#4A3015" },
+    ingredients: [
+      { id: "granulated_sugar", qty: 150 },
+      { id: "heavy_cream", qty: 480 },
+      { id: "whole_milk", qty: 240 },
+      { id: "egg_yolk", qty: 5 },
+      { id: "butter", qty: 30 },
+      { id: "corn_syrup", qty: 30 },
+      { id: "salt", qty: 4 },
+      { id: "vanilla_extract", qty: 5 },
+    ],
+    steps: [
+      "Cook the sugar with corn syrup to a deep amber caramel; whisk in butter, then the warm cream (careful—it spatters).",
+      "Add the milk, temper into beaten yolks, and cook to 170°F.",
+      "Strain, stir in salt and vanilla; chill overnight.",
+      "Churn and pack, sprinkling flaky salt between layers.",
+    ],
+  },
+  {
+    id: "coffee",
+    name: "Coffee",
+    emoji: "☕",
+    yieldPints: 2,
+    blurb: "Smooth custard with a strong hit of instant espresso. A grown-up best-seller.",
+    theme: { primary: "#7A5230", accent: "#4B2E22", bg1: "#EFE5DC", bg2: "#CBB199", text: "#3A271C" },
+    ingredients: [
+      { id: "heavy_cream", qty: 480 },
+      { id: "whole_milk", qty: 240 },
+      { id: "granulated_sugar", qty: 150 },
+      { id: "egg_yolk", qty: 5 },
+      { id: "espresso_powder", qty: 12 },
+      { id: "salt", qty: 1 },
+      { id: "vanilla_extract", qty: 5 },
+    ],
+    steps: [
+      "Warm cream, milk, sugar, and espresso powder until dissolved and steaming.",
+      "Temper into beaten yolks + salt; cook to 170°F.",
+      "Strain, stir in vanilla, chill overnight.",
+      "Churn and pack.",
+    ],
+  },
+  {
+    id: "peach",
+    name: "Peach",
+    emoji: "🍑",
+    yieldPints: 2.5,
+    blurb: "Summery no-cook base with roasted-tasting peach purée and diced fruit.",
+    theme: { primary: "#F2895B", accent: "#D2632F", bg1: "#FFEFE5", bg2: "#FFD2B8", text: "#6E3315" },
+    ingredients: [
+      { id: "heavy_cream", qty: 420 },
+      { id: "whole_milk", qty: 180 },
+      { id: "granulated_sugar", qty: 150 },
+      { id: "peaches", qty: 350 },
+      { id: "salt", qty: 1 },
+      { id: "vanilla_extract", qty: 5 },
+    ],
+    steps: [
+      "Thaw peaches; cook half with a few spoons of sugar to concentrate, then purée. Dice the rest.",
+      "Whisk remaining sugar, salt, milk, cream, and vanilla until dissolved.",
+      "Stir in purée and diced peaches; chill 4 hours.",
+      "Churn and pack.",
+    ],
+  },
+];

@@ -1,0 +1,9 @@
+# Local preview config (machine-specific absolute paths)
+.claude/
+
+# macOS
+.DS_Store
+
+# Editor cruft
+*.swp
+*~

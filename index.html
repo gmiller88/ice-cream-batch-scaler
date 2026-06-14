@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ice Cream Batch Scaler</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍨</text></svg>" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-emoji" id="brandEmoji">🍨</span>
+        <div>
+          <h1>Batch Scaler</h1>
+          <p class="tagline">Scale any recipe &amp; cost it out — packed-pint production</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="settingsBtn" title="Prices &amp; recipes" aria-label="Settings">⚙️</button>
+    </header>
+
+    <main class="layout">
+      <!-- ============ CONTROLS ============ -->
+      <section class="card controls" id="controls">
+        <div class="field">
+          <label for="recipeSelect">1 · Choose a flavor</label>
+          <select id="recipeSelect"></select>
+          <p class="recipe-blurb" id="recipeBlurb"></p>
+        </div>
+
+        <div class="field">
+          <label>2 · How do you want to scale?</label>
+          <div class="seg" id="modeSeg">
+            <button class="seg-btn active" data-mode="volume">By total batch size</button>
+            <button class="seg-btn" data-mode="limit">By limiting ingredient</button>
+          </div>
+        </div>
+
+        <!-- volume mode -->
+        <div class="field mode-panel" id="volumePanel">
+          <label for="volumeAmount">Target finished volume</label>
+          <div class="inline">
+            <input type="number" id="volumeAmount" min="0" step="0.5" value="12" />
+            <select id="volumeUnit">
+              <option value="pints" selected>pints</option>
+              <option value="gallons">gallons</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- limiting-ingredient mode -->
+        <div class="field mode-panel hidden" id="limitPanel">
+          <label for="limitIngredient">Limiting ingredient &amp; amount on hand</label>
+          <select id="limitIngredient"></select>
+          <div class="inline" style="margin-top:8px">
+            <input type="number" id="limitAmount" min="0" step="0.25" value="2" />
+            <select id="limitUnit"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="overrun">
+            Overrun
+            <span class="hint" title="Air whipped in during churning. 20% is typical for small-batch packed pints; soft-serve runs much higher.">ⓘ</span>
+            <span class="val-badge" id="overrunVal">20%</span>
+          </label>
+          <input type="range" id="overrun" min="0" max="60" step="5" value="20" />
+        </div>
+      </section>
+
+      <!-- ============ OUTPUT ============ -->
+      <section class="output">
+        <div class="card summary" id="summaryCard">
+          <div class="summary-main">
+            <div class="summary-big">
+              <span id="summaryScale">×0</span>
+              <small>base recipe</small>
+            </div>
+            <div class="summary-arrow">→</div>
+            <div class="summary-big">
+              <span id="summaryPints">0</span>
+              <small id="summaryPintsSub">finished pints</small>
+            </div>
+          </div>
+          <p class="summary-note" id="summaryNote"></p>
+        </div>
+
+        <div class="card">
+          <h2>Scaled recipe</h2>
+          <table class="recipe-table">
+            <thead>
+              <tr><th>Ingredient</th><th>Base</th><th>Scaled</th></tr>
+            </thead>
+            <tbody id="recipeBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2>Batch cost</h2>
+          <table class="cost-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>Safeway<br /><small>largest pack</small></th>
+                <th>Costco<br /><small>club pack</small></th>
+                <th>Wholesale<br /><small>best foodservice pack</small></th>
+              </tr>
+            </thead>
+            <tbody id="costBody"></tbody>
+          </table>
+          <p class="fineprint" id="priceStamp"></p>
+        </div>
+
+        <div class="card">
+          <button class="disclosure" id="detailToggle" aria-expanded="false">
+            <span class="chev">▸</span> Ingredient price breakdown
+          </button>
+          <div class="detail-wrap hidden" id="detailWrap">
+            <div class="detail-actions">
+              <button class="btn-sm" id="editPricesBtn">✎ Edit prices</button>
+              <button class="btn-sm" id="refreshBtn">↻ Refresh prices</button>
+              <button class="btn-sm ghost" id="exportIngBtn">⤓ Export ingredients.js</button>
+              <button class="btn-sm ghost" id="resetPricesBtn">Reset to defaults</button>
+            </div>
+            <div class="table-scroll">
+              <table class="detail-table" id="detailTable"></table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span id="footStamp"></span>
+    </footer>
+  </div>
+
+  <!-- ============ SETTINGS MODAL ============ -->
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="modalTitle">Settings</h2>
+        <button class="icon-btn" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- data first, then app -->
+  <script src="data/ingredients.js"></script>
+  <script src="data/recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
